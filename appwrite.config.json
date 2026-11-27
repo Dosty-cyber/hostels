@@ -1,0 +1,805 @@
+{
+    "organizationId": "68ce84ea0039c363ac3c",
+    "projectId": "68dd9570002d5f1e5b88",
+    "projectName": "Hostels",
+    "endpoint": "https://nyc.cloud.appwrite.io/v1",
+    "settings": {
+        "services": {
+            "account": true,
+            "avatars": true,
+            "databases": true,
+            "locale": true,
+            "health": true,
+            "storage": true,
+            "teams": true,
+            "users": true,
+            "sites": true,
+            "functions": true,
+            "graphql": true,
+            "messaging": true
+        },
+        "protocols": {
+            "rest": true,
+            "graphql": true,
+            "websocket": true
+        },
+        "auth": {
+            "methods": {
+                "jwt": true,
+                "phone": true,
+                "invites": true,
+                "anonymous": true,
+                "email-otp": true,
+                "magic-url": true,
+                "email-password": true
+            },
+            "security": {
+                "duration": 31536000,
+                "limit": null,
+                "sessionsLimit": 1,
+                "passwordHistory": 5,
+                "passwordDictionary": true,
+                "personalDataCheck": false,
+                "sessionAlerts": true,
+                "mockNumbers": []
+            }
+        },
+        "functions": {
+            "$id": "<FUNCTION_ID>",
+            "name": "userAuth",
+            "enabled": true,
+            "live": true,
+            "logging": true,
+            "runtime": "node-18.0",
+            "deployment": "<DEPLOYMENT_ID>",
+            "vars": [],
+            "events": [],
+            "schedule": "",
+            "timeout": 15,
+            "entrypoint": "userAuth.js",
+            "commands": "npm install",
+            "version": "v3",
+            "path": "functions/userAuth"
+        }
+    },
+    "tablesDB": [
+        {
+            "$id": "68dead14001cdc9b6904",
+            "name": "development",
+            "enabled": true
+        }
+    ],
+    "tables": [
+        {
+            "$id": "properties",
+            "$permissions": [
+                "create(\"user:68f0d109cb3a782931ba\")",
+                "read(\"user:68f0d109cb3a782931ba\")",
+                "update(\"user:68f0d109cb3a782931ba\")",
+                "delete(\"user:68f0d109cb3a782931ba\")"
+            ],
+            "databaseId": "68dead14001cdc9b6904",
+            "name": "properties",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "name",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 500,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "type",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "Townhouse",
+                        "Hostel",
+                        "Apartment",
+                        "Other",
+                        "House",
+                        "Hall",
+                        "Homestel"
+                    ]
+                },
+                {
+                    "key": "description",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 5000,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "address",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 1000,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "area",
+                    "type": "double",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 0,
+                    "max": 1.7976931348623157e+308
+                },
+                {
+                    "key": "rooms",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 0,
+                    "max": 100
+                },
+                {
+                    "key": "rating",
+                    "type": "double",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 0,
+                    "max": 5
+                },
+                {
+                    "key": "facilities",
+                    "type": "string",
+                    "required": false,
+                    "array": true,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "Laundry",
+                        "Gym",
+                        "Wifi",
+                        "Parking",
+                        "DSTV",
+                        "Storage",
+                        "Mini-Mart"
+                    ]
+                },
+                {
+                    "key": "image",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "url"
+                },
+                {
+                    "key": "geolocation",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 1000,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "room",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "rooms",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "properties",
+                    "onDelete": "cascade",
+                    "side": "parent"
+                },
+                {
+                    "key": "booking",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "bookings",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "properties",
+                    "onDelete": "cascade",
+                    "side": "parent"
+                },
+                {
+                    "key": "roomsType",
+                    "type": "string",
+                    "required": false,
+                    "array": true,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "1in1",
+                        "2in1",
+                        "3in1",
+                        "4in1",
+                        "5in1",
+                        "6in1",
+                        "Others"
+                    ]
+                },
+                {
+                    "key": "agent",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "agents",
+                    "relationType": "manyToOne",
+                    "twoWay": false,
+                    "twoWayKey": "6a083fda00082c1b6086",
+                    "onDelete": "cascade",
+                    "side": "parent"
+                },
+                {
+                    "key": "gallery",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "galleries",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "property",
+                    "onDelete": "cascade",
+                    "side": "parent"
+                },
+                {
+                    "key": "campus",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "KNUST",
+                        "KSTU"
+                    ]
+                },
+                {
+                    "key": "featured",
+                    "type": "boolean",
+                    "required": true,
+                    "array": false,
+                    "default": null
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "index_1",
+                    "type": "fulltext",
+                    "status": "available",
+                    "columns": [
+                        "name"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                },
+                {
+                    "key": "index_2",
+                    "type": "fulltext",
+                    "status": "available",
+                    "columns": [
+                        "address"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                },
+                {
+                    "key": "index_3",
+                    "type": "fulltext",
+                    "status": "available",
+                    "columns": [
+                        "type"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                },
+                {
+                    "key": "index_4",
+                    "type": "fulltext",
+                    "status": "available",
+                    "columns": [
+                        "campus"
+                    ],
+                    "orders": [
+                        "asc"
+                    ]
+                }
+            ]
+        },
+        {
+            "$id": "bookings",
+            "$permissions": [
+                "create(\"user:68f0d109cb3a782931ba\")",
+                "read(\"user:68f0d109cb3a782931ba\")",
+                "update(\"user:68f0d109cb3a782931ba\")",
+                "delete(\"user:68f0d109cb3a782931ba\")"
+            ],
+            "databaseId": "68dead14001cdc9b6904",
+            "name": "bookings",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "createdAt",
+                    "type": "datetime",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": ""
+                },
+                {
+                    "key": "status",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 16,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "checkIn",
+                    "type": "datetime",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": ""
+                },
+                {
+                    "key": "guestCount",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 1,
+                    "max": 20
+                },
+                {
+                    "key": "notes",
+                    "type": "string",
+                    "required": false,
+                    "array": false,
+                    "size": 512,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "propertyId",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 100,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "roomNumber",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 15,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "bedCount",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 0,
+                    "max": 10
+                },
+                {
+                    "key": "roomType",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "1in1",
+                        "2in1",
+                        "3in1",
+                        "4in1",
+                        "5in1",
+                        "6in1",
+                        "Others",
+                        "All"
+                    ]
+                },
+                {
+                    "key": "properties",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "properties",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "booking",
+                    "onDelete": "cascade",
+                    "side": "child"
+                },
+                {
+                    "key": "bookingId",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "rooms",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "bookings",
+                    "onDelete": "cascade",
+                    "side": "parent"
+                },
+                {
+                    "key": "guestName",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 50,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "guestEmail",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 50,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "guestPhone",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 10,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "roomId",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 100,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "userId",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 50,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "checkOut",
+                    "type": "datetime",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": ""
+                },
+                {
+                    "key": "gender",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "Male",
+                        "Female"
+                    ]
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "index_1",
+                    "type": "key",
+                    "status": "available",
+                    "columns": [
+                        "roomType"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                }
+            ]
+        },
+        {
+            "$id": "rooms",
+            "$permissions": [
+                "create(\"user:68f0d109cb3a782931ba\")",
+                "read(\"user:68f0d109cb3a782931ba\")",
+                "update(\"user:68f0d109cb3a782931ba\")",
+                "delete(\"user:68f0d109cb3a782931ba\")"
+            ],
+            "databaseId": "68dead14001cdc9b6904",
+            "name": "rooms",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "roomNumber",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 1,
+                    "max": 9223372036854775807
+                },
+                {
+                    "key": "floorNumber",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 1,
+                    "max": 9223372036854775807
+                },
+                {
+                    "key": "totalbeds",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 1,
+                    "max": 10
+                },
+                {
+                    "key": "roomSize",
+                    "type": "double",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": 10,
+                    "max": 1.7976931348623157e+308
+                },
+                {
+                    "key": "isAvailable",
+                    "type": "boolean",
+                    "required": true,
+                    "array": false,
+                    "default": null
+                },
+                {
+                    "key": "properties",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "properties",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "room",
+                    "onDelete": "cascade",
+                    "side": "child"
+                },
+                {
+                    "key": "roomType",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "1in1",
+                        "2in1",
+                        "3in1",
+                        "4in1",
+                        "5in1",
+                        "6in1",
+                        "Others"
+                    ]
+                },
+                {
+                    "key": "bookings",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "bookings",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "bookingId",
+                    "onDelete": "cascade",
+                    "side": "child"
+                },
+                {
+                    "key": "viewType",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "Regular",
+                        "Standard",
+                        "Premium"
+                    ]
+                },
+                {
+                    "key": "roomCode",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 10,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "price",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "enum",
+                    "elements": [
+                        "4000",
+                        "5200",
+                        "6000",
+                        "7000",
+                        "8000"
+                    ]
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "index_1",
+                    "type": "fulltext",
+                    "status": "available",
+                    "columns": [
+                        "roomType"
+                    ],
+                    "orders": [
+                        "asc"
+                    ]
+                }
+            ]
+        },
+        {
+            "$id": "agents",
+            "$permissions": [
+                "create(\"user:68f0d109cb3a782931ba\")",
+                "read(\"user:68f0d109cb3a782931ba\")",
+                "update(\"user:68f0d109cb3a782931ba\")",
+                "delete(\"user:68f0d109cb3a782931ba\")"
+            ],
+            "databaseId": "68dead14001cdc9b6904",
+            "name": "agents",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "agentId",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "min": -9223372036854775808,
+                    "max": 9223372036854775807
+                },
+                {
+                    "key": "name",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 100,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "email",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "email"
+                },
+                {
+                    "key": "avatar",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "url"
+                },
+                {
+                    "key": "phoneNumber",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 10,
+                    "default": null,
+                    "encrypt": false
+                }
+            ],
+            "indexes": []
+        },
+        {
+            "$id": "galleries",
+            "$permissions": [
+                "create(\"user:68f0d109cb3a782931ba\")",
+                "read(\"user:68f0d109cb3a782931ba\")",
+                "update(\"user:68f0d109cb3a782931ba\")",
+                "delete(\"user:68f0d109cb3a782931ba\")"
+            ],
+            "databaseId": "68dead14001cdc9b6904",
+            "name": "galleries",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "image",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "default": null,
+                    "format": "url"
+                },
+                {
+                    "key": "property",
+                    "type": "relationship",
+                    "required": false,
+                    "array": false,
+                    "relatedTable": "properties",
+                    "relationType": "oneToMany",
+                    "twoWay": true,
+                    "twoWayKey": "gallery",
+                    "onDelete": "cascade",
+                    "side": "child"
+                }
+            ],
+            "indexes": []
+        },
+        {
+            "$id": "transactions",
+            "$permissions": [
+                "create(\"user:68f0d109cb3a782931ba\")",
+                "read(\"user:68f0d109cb3a782931ba\")",
+                "update(\"user:68f0d109cb3a782931ba\")",
+                "delete(\"user:68f0d109cb3a782931ba\")"
+            ],
+            "databaseId": "68dead14001cdc9b6904",
+            "name": " transactions",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [],
+            "indexes": []
+        }
+    ],
+    "buckets": [
+        {
+            "$id": "68e78e9400358a0b898b",
+            "$permissions": [
+                "create(\"users\")",
+                "read(\"users\")"
+            ],
+            "fileSecurity": true,
+            "name": "bucket",
+            "enabled": true,
+            "maximumFileSize": 50000000,
+            "allowedFileExtensions": [],
+            "compression": "none",
+            "encryption": true,
+            "antivirus": true
+        }
+    ]
+}
